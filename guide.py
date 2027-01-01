@@ -43,7 +43,7 @@ def soil(r,f):
     if r<2:return ['Sand','Loamy sand'][r]
     return [['Sandy loam','Loam','Silt loam'],['Sandy clay loam','Clay loam','Silty clay loam'],['Sandy clay','Clay','Silty clay']][r-2][f]
 
-def answer(q,case,plant,texture,local):
+def answer(q,case,plant,texture,local,care_guide=care):
     q=q.lower()
     for words,i in [('web|mites',7),('powder|mildew',3),('rust|orange',6),('curl|mosaic',4),('holes|chew',8),('wilt|droop',5),('brown|spots',1),('yellow',2)]:
         if any(w in q for w in words.split('|')):
@@ -52,7 +52,8 @@ def answer(q,case,plant,texture,local):
     if any(w in q for w in ('spread','contagious','infect')):return spread+' '+tip
     if any(w in q for w in ('soil','drain','mix')):return texture
     if any(w in q for w in ('rain','region','weather','heat')):return local
-    if any(w in q for w in ('water','sun','light','care','grow','daily')):return care[plant]+' '+local
+    if any(w in q for w in ('water','sun','light','care','grow','daily')):return care_guide[plant]+' '+local
     if any(w in q for w in ('cause','why','reason','disease')):return title+'. '+cause
     if any(w in q for w in ('prevent','stop','treat','help','do','fix')):return tip
     return 'I can check one symptom at a time. Try “leaves are curling”, “can it spread?”, “soil”, “watering” or “how do I prevent it?”'
+
